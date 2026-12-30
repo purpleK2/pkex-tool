@@ -79,6 +79,7 @@ int main(int argc, char** argv) {
 
     // create the header
     struct pkex_header pkex;
+    memset(&pkex, 0, sizeof(struct pkex_header));
     memcpy(&pkex.magic, PKEX_MAGIC, strlen(PKEX_MAGIC));
     pkex.version = PKEX_VER;
     pkex.stroffs = ROUND_UP(sizeof(struct pkex_header), 16);
